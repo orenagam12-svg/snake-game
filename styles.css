@@ -1,0 +1,180 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --panel: #fffaf1;
+  --panel-border: #d7c8ad;
+  --grid: #d8cfbf;
+  --cell: #f8f4ec;
+  --snake: #365c36;
+  --snake-head: #1f3d1f;
+  --food: #bb4a34;
+  --text: #2f2418;
+  --muted: #72614f;
+  --button: #efe4d0;
+  --button-border: #b7a386;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-panel {
+  width: min(100%, 560px);
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(47, 36, 24, 0.08);
+}
+
+.game-header,
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle,
+.instructions p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.scoreboard {
+  min-width: 88px;
+  text-align: right;
+}
+
+.scoreboard span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.scoreboard strong {
+  font-size: 1.8rem;
+}
+
+.toolbar {
+  margin: 18px 0 14px;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.4em;
+}
+
+.actions,
+.controls,
+.control-row {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button,
+.controls button {
+  border: 1px solid var(--button-border);
+  background: var(--button);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.actions button:hover,
+.controls button:hover {
+  background: #e6d6bc;
+}
+
+.board-frame {
+  border: 2px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: #f3eadb;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--grid);
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+.cell {
+  background: var(--cell);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.controls {
+  margin-top: 16px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.instructions {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 560px) {
+  .game-panel {
+    padding: 16px;
+  }
+
+  .game-header,
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scoreboard {
+    text-align: left;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button,
+  .controls button {
+    flex: 1;
+  }
+}
